@@ -58032,6 +58032,31 @@ entries:
     - https://github.com/k8s-at-home/charts/releases/download/monica-1.0.0/monica-1.0.0.tgz
     version: 1.0.0
   mononen-library-chart:
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: added
+          description: Render optional runtimeClassName on component Deployment pod specs (for GPU runtime classes)
+    apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-09-01T18:37:39.654773772Z"
+    description: A Helm library chart providing reusable templates for Kubernetes
+      resources.
+    digest: 45f7dff86687c36640a4aa5df722e99d14297afc18f7ce6249ebfeb102620d54
+    keywords:
+    - library
+    - common
+    - kubernetes
+    - deployment
+    - service
+    maintainers:
+    - email: alex@mononen.dev
+      name: Alex Mononen
+      url: www.mononen.dev
+    name: mononen-library-chart
+    type: application
+    urls:
+    - https://github.com/mononen/charts/releases/download/mononen-library-chart-1.2.0/mononen-library-chart-1.2.0.tgz
+    version: 1.2.0
   - apiVersion: v2
     appVersion: 1.0.0
     created: "2026-03-02T05:30:19.468512825Z"
@@ -131379,4 +131404,4 @@ entries:
     urls:
     - https://github.com/k8s-at-home/charts/releases/download/zwavejs2mqtt-1.0.0/zwavejs2mqtt-1.0.0.tgz
     version: 1.0.0
-generated: "2026-03-02T05:30:19.486247096Z"
+generated: "2026-09-01T18:37:39.67243255Z"
