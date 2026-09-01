@@ -109,6 +109,9 @@ spec:
         {{- /* Render sidecars */}}
         {{- include "common.sidecars" . | nindent 8 }}
       {{- include "common.volumes" . | nindent 6 }}
+      {{- if $component.runtimeClassName }}
+      runtimeClassName: {{ $component.runtimeClassName }}
+      {{- end }}
       {{- if $component.nodeSelector }}
       nodeSelector:
         {{- toYaml $component.nodeSelector | nindent 8 }}
