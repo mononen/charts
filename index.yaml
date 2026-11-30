@@ -58035,6 +58035,33 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: added
+          description: Render optional strategy (e.g. Recreate) on component Deployment specs
+        - kind: added
+          description: Render component PersistentVolumeClaims from components.<name>.persistentVolumeClaims
+    apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-11-30T21:01:41.965387136Z"
+    description: A Helm library chart providing reusable templates for Kubernetes
+      resources.
+    digest: c894247762956367698a6926d186b8da365d5c73c673a6e3dce380a3464b76c5
+    keywords:
+    - library
+    - common
+    - kubernetes
+    - deployment
+    - service
+    maintainers:
+    - email: alex@mononen.dev
+      name: Alex Mononen
+      url: www.mononen.dev
+    name: mononen-library-chart
+    type: application
+    urls:
+    - https://github.com/mononen/charts/releases/download/mononen-library-chart-1.3.0/mononen-library-chart-1.3.0.tgz
+    version: 1.3.0
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: added
           description: Render optional runtimeClassName on component Deployment pod specs (for GPU runtime classes)
     apiVersion: v2
     appVersion: 1.0.0
@@ -131404,4 +131431,4 @@ entries:
     urls:
     - https://github.com/k8s-at-home/charts/releases/download/zwavejs2mqtt-1.0.0/zwavejs2mqtt-1.0.0.tgz
     version: 1.0.0
-generated: "2026-09-01T18:37:39.67243255Z"
+generated: "2026-11-30T21:01:41.9792217Z"
