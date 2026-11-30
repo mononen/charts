@@ -25,6 +25,10 @@ spec:
   {{- if not (eq (index $generate "hpa") true) }}
   replicas: {{ $component.replicaCount | default 1 }}
   {{- end }}
+  {{- if $component.strategy }}
+  strategy:
+    {{- toYaml $component.strategy | nindent 4 }}
+  {{- end }}
   selector:
     matchLabels:
       {{- include "common.selectorLabels" . | nindent 6 }}

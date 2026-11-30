@@ -166,6 +166,29 @@ components:
             mountPath: /data
 ```
 
+**With a chart-managed PersistentVolumeClaim:**
+
+```yaml
+components:
+  myapp:
+    generate:
+      deployment: true
+    persistentVolumeClaims:
+      - name: myapp-data
+        size: 1Gi
+        storageClassName: ceph-rbd   # optional
+        accessModes: [ReadWriteOnce] # optional, default ReadWriteOnce
+    volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: myapp-data
+    containers:
+      - name: myapp
+        volumeMounts:
+          - name: data
+            mountPath: /data
+```
+
 **With EmptyDir (ephemeral):**
 
 ```yaml
@@ -518,3 +541,16 @@ See `references/TROUBLESHOOTING_CHARTS.md` for detailed solutions:
 - `references/VALUES_PATTERNS.md` - Complete values.yaml templates
 - `references/LOGGING_SIDECARS.md` - Alloy/Loki configuration
 - `references/TROUBLESHOOTING_CHARTS.md` - Issue resolution
+
+### Deployment strategy
+
+Use `Recreate` for single-session workloads that must never run two pods at once (e.g. a bot holding one gateway session or an RWO volume):
+
+```yaml
+components:
+  myapp:
+    strategy:
+      type: Recreate
+```
+
+The `strategy` map is passed through verbatim to the Deployment spec; omit it for the Kubernetes default (`RollingUpdate`).

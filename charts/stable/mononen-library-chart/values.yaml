@@ -172,6 +172,8 @@ global:
 #     
 #     # Pod config
 #     replicaCount: 1
+#     strategy: {}         # Deployment strategy passthrough, e.g. {type: Recreate}
+#     persistentVolumeClaims: []  # Rendered PVCs: [{name, size, storageClassName?, accessModes? (default [ReadWriteOnce])}]
 #     podAnnotations: {}
 #     nodeSelector: {}
 #     tolerations: []

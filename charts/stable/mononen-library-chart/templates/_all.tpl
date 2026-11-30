@@ -21,6 +21,19 @@ Usage: {{ include "common.all" . }}
 {{- end }}
 {{- end }}
 
+{{/* ===== PERSISTENT VOLUME CLAIMS ===== */}}
+{{- if ne (index $resourceConfig "persistentVolumeClaims") false }}
+{{- range $name, $component := .Values.components }}
+{{- if $component.enabled }}
+{{- range $pvc := $component.persistentVolumeClaims | default list }}
+{{- $ctx := dict "Values" $.Values "Release" $.Release "Chart" $.Chart "component" $component "componentName" $name "pvc" $pvc }}
+{{ include "common.pvc.tpl" $ctx }}
+---
+{{- end }}
+{{- end }}
+{{- end }}
+{{- end }}
+
 {{/* ===== SERVICES ===== */}}
 {{- if ne (index $resourceConfig "services") false }}
 {{- range $name, $component := .Values.components }}
