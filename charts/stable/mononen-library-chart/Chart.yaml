@@ -2,7 +2,7 @@ apiVersion: v2
 name: mononen-library-chart
 description: A Helm library chart providing reusable templates for Kubernetes resources.
 type: application
-version: 1.3.0
+version: 1.4.0
 appVersion: "1.0.0"
 keywords:
   - library
@@ -17,6 +17,6 @@ maintainers:
 annotations:
   artifacthub.io/changes: |
     - kind: added
-      description: Render optional strategy (e.g. Recreate) on component Deployment specs
-    - kind: added
-      description: Render component PersistentVolumeClaims from components.<name>.persistentVolumeClaims
+      description: Render CronJob timeZone, runtimeClassName and container securityContext
+    - kind: fixed
+      description: Render CronJob backoffLimit 0 (it was dropped, so Kubernetes used 6)

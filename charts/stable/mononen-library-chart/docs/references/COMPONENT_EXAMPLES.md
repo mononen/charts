@@ -347,6 +347,7 @@ components:
       - enabled: true
         name: ""                    # Defaults to component name
         schedule: "0 2 * * *"       # Required
+        timeZone: America/New_York  # Optional; the controller's zone (UTC) if unset
         command: ["python", "backup.py"]
         args: ["--full"]
         env:
@@ -369,6 +370,11 @@ components:
         backoffLimit: 3
         restartPolicy: OnFailure
         suspend: false
+        runtimeClassName: nvidia    # Optional, e.g. for GPU pods
+        nodeSelector:
+          nvidia.com/gpu: RTX4000
+        securityContext:            # Container securityContext; falls back to the component, then global
+          readOnlyRootFilesystem: true
         volumes:
           - name: backup-storage
             persistentVolumeClaim:

@@ -22,6 +22,9 @@ metadata:
   {{- end }}
 spec:
   schedule: {{ $cronJob.schedule | quote }}
+  {{- if $cronJob.timeZone }}
+  timeZone: {{ $cronJob.timeZone | quote }}
+  {{- end }}
   concurrencyPolicy: {{ $cronJob.concurrencyPolicy | default "Forbid" }}
   successfulJobsHistoryLimit: {{ $cronJob.successfulJobsHistoryLimit | default 3 }}
   failedJobsHistoryLimit: {{ $cronJob.failedJobsHistoryLimit | default 1 }}
@@ -33,7 +36,7 @@ spec:
       {{- if $cronJob.ttlSecondsAfterFinished }}
       ttlSecondsAfterFinished: {{ $cronJob.ttlSecondsAfterFinished }}
       {{- end }}
-      {{- if $cronJob.backoffLimit }}
+      {{- if hasKey $cronJob "backoffLimit" }}
       backoffLimit: {{ $cronJob.backoffLimit }}
       {{- end }}
       template:
@@ -87,6 +90,10 @@ spec:
               resources:
                 {{- toYaml $cronJob.resources | nindent 16 }}
               {{- end }}
+              {{- $secCtx := include "common.containerSecurityContext" (dict "Values" $.Values "component" $component "container" (dict "securityContext" $cronJob.securityContext)) }}
+              {{- if $secCtx }}
+              {{- $secCtx | nindent 14 }}
+              {{- end }}
               {{- if $cronJob.volumeMounts }}
               volumeMounts:
                 {{- toYaml $cronJob.volumeMounts | nindent 16 }}
@@ -94,6 +101,9 @@ spec:
           {{- if $cronJob.volumes }}
           volumes:
             {{- toYaml $cronJob.volumes | nindent 12 }}
+          {{- end }}
+          {{- if $cronJob.runtimeClassName }}
+          runtimeClassName: {{ $cronJob.runtimeClassName }}
           {{- end }}
           {{- if $cronJob.nodeSelector }}
           nodeSelector:
