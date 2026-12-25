@@ -128,6 +128,10 @@ spec:
       tolerations:
         {{- toYaml $component.tolerations | nindent 8 }}
       {{- end }}
+      {{- if $component.topologySpreadConstraints }}
+      topologySpreadConstraints:
+        {{- toYaml $component.topologySpreadConstraints | nindent 8 }}
+      {{- end }}
       {{- if $component.terminationGracePeriodSeconds }}
       terminationGracePeriodSeconds: {{ $component.terminationGracePeriodSeconds }}
       {{- end }}

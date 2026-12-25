@@ -554,3 +554,22 @@ components:
 ```
 
 The `strategy` map is passed through verbatim to the Deployment spec; omit it for the Kubernetes default (`RollingUpdate`).
+
+### Topology spread constraints
+
+Keep the replicas of a component on different nodes:
+
+```yaml
+components:
+  myapp:
+    replicaCount: 2
+    topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: myapp  # the Deployment's name
+```
+
+The list is passed through verbatim to the pod spec, so each entry needs its own `labelSelector`.
