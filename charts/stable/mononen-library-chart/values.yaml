@@ -178,6 +178,7 @@ global:
 #     nodeSelector: {}
 #     tolerations: []
 #     affinity: {}
+#     topologySpreadConstraints: []  # Deployment pod spec passthrough; each entry needs its own labelSelector
 
 components: {}
 
