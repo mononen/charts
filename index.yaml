@@ -58035,6 +58035,33 @@ entries:
   - annotations:
       artifacthub.io/changes: |
         - kind: added
+          description: Render component Deployment topologySpreadConstraints
+        - kind: added
+          description: Render PodDisruptionBudget unhealthyPodEvictionPolicy
+    apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-25T00:16:36.105566219Z"
+    description: A Helm library chart providing reusable templates for Kubernetes
+      resources.
+    digest: 1b7a5a1788e8f0c05876691e2b07e1648c4d8a84e88d0f3af6ddf097e82bb5a2
+    keywords:
+    - library
+    - common
+    - kubernetes
+    - deployment
+    - service
+    maintainers:
+    - email: alex@mononen.dev
+      name: Alex Mononen
+      url: www.mononen.dev
+    name: mononen-library-chart
+    type: application
+    urls:
+    - https://github.com/mononen/charts/releases/download/mononen-library-chart-1.5.0/mononen-library-chart-1.5.0.tgz
+    version: 1.5.0
+  - annotations:
+      artifacthub.io/changes: |
+        - kind: added
           description: Render CronJob timeZone, runtimeClassName and container securityContext
         - kind: fixed
           description: Render CronJob backoffLimit 0 (it was dropped, so Kubernetes used 6)
@@ -131458,4 +131485,4 @@ entries:
     urls:
     - https://github.com/k8s-at-home/charts/releases/download/zwavejs2mqtt-1.0.0/zwavejs2mqtt-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-16T19:05:14.63920875Z"
+generated: "2026-12-25T00:16:36.115484502Z"
